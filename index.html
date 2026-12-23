@@ -5,21 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tencent EdgeOne Makers Drop - ฝากเว็บไซต์ฟรี</title>
   <script>
-    // ระบบแยกเว็บไซต์แบบ 100%: ตรวจสอบลิงก์โปรเจกต์ก่อนโหลดหน้าหลัก
     (function() {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith("#app=")) {
+      var hash = window.location.hash;
+      if (hash && hash.indexOf("#app=") === 0) {
         try {
-          const encoded = hash.slice(5);
-          const html = decodeURIComponent(atob(encoded).split("").map(function(c) {
+          var encoded = hash.slice(5);
+          var html = decodeURIComponent(atob(encoded).split("").map(function(c) {
             return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
           }).join(""));
           document.open();
           document.write(html);
           document.close();
-        } catch (e) {
-          console.error("Invalid site payload", e);
-        }
+        } catch (e) {}
       }
     })();
   </script>
@@ -34,9 +31,7 @@
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
-    body { margin: 0; background: var(--bg-page); color: var(--text-main); -webkit-font-smoothing: antialiased; }
-
-    /* Navbar */
+    body { margin: 0; background: var(--bg-page); color: var(--text-main); }
     .navbar {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 16px; background: #ffffff; border-bottom: 1px solid var(--border);
@@ -47,9 +42,9 @@
       width: 28px; height: 28px; border-radius: 50%;
       background: linear-gradient(135deg, #0052d9, #2b85e4);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 14px; letter-spacing: -0.5px;
+      font-weight: 900; font-size: 14px;
     }
-    .brand-text { font-weight: 700; font-size: 14px; letter-spacing: -0.2px; }
+    .brand-text { font-weight: 700; font-size: 14px; }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .btn-nav-outline {
       padding: 6px 14px; border-radius: 999px; border: 1px solid #d1d5db;
@@ -64,57 +59,41 @@
       display: flex; flex-direction: column; gap: 4px;
     }
     .btn-menu span { display: block; width: 20px; height: 2px; background: #374151; border-radius: 2px; }
-
-    /* Hero Section */
     .main-container { max-width: 520px; margin: 0 auto; padding: 32px 16px 64px; }
     .hero { text-align: center; margin-bottom: 24px; }
-    .hero-title { margin: 0 0 6px; font-size: 28px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+    .hero-title { margin: 0 0 6px; font-size: 28px; font-weight: 800; color: var(--primary); }
     .hero-subtitle { margin: 0; font-size: 22px; font-weight: 700; color: #111827; }
-
-    /* Main Drop Card */
     .drop-card {
       background: #ffffff; border-radius: 20px; padding: 20px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); border: 1px solid #eef0f4;
     }
-
-    /* Domain Input */
     .domain-box {
       display: flex; align-items: center; border: 1.5px solid #e5e7eb;
       border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 18px;
-      transition: border-color 0.2s;
     }
     .domain-box:focus-within { border-color: var(--primary); }
     .domain-box input {
-      flex: 1; border: none; padding: 14px; font-size: 14px; color: #111827;
-      outline: none; min-width: 0;
+      flex: 1; border: none; padding: 14px; font-size: 14px; color: #111827; outline: none; min-width: 0;
     }
-    .domain-box input::placeholder { color: #9ca3af; }
     .domain-suffix {
       padding: 14px 16px; background: #f9fafb; border-left: 1px solid #e5e7eb;
       color: var(--primary); font-weight: 600; font-size: 14px; white-space: nowrap;
     }
-
-    /* Tabs */
     .tabs {
-      display: flex; justify-content: space-around; border-bottom: 1px solid #f3f4f6;
-      margin-bottom: 16px;
+      display: flex; justify-content: space-around; border-bottom: 1px solid #f3f4f6; margin-bottom: 16px;
     }
     .tab-btn {
       background: none; border: none; padding: 10px 8px; font-size: 14px;
       font-weight: 600; color: #6b7280; cursor: pointer; position: relative;
-      transition: color 0.2s;
     }
     .tab-btn.active { color: var(--primary); }
     .tab-btn.active::after {
       content: ""; position: absolute; bottom: -1px; left: 10%; width: 80%;
       height: 3px; background: var(--primary); border-radius: 3px 3px 0 0;
     }
-
-    /* Dark Editor Box */
     .editor-box {
       background: var(--bg-editor); border-radius: 16px; padding: 18px;
       min-height: 310px; display: flex; flex-direction: column; justify-content: space-between;
-      position: relative;
     }
     .editor-toolbar {
       display: flex; justify-content: space-between; align-items: center;
@@ -126,12 +105,10 @@
     }
     .code-textarea {
       width: 100%; flex: 1; min-height: 210px; background: transparent; border: none;
-      color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px; line-height: 1.6; resize: vertical; outline: none;
+      color: #f8fafc; font-family: monospace; font-size: 13px; line-height: 1.6;
+      resize: vertical; outline: none;
     }
     .code-textarea::placeholder { color: #94a3b8; font-family: inherit; font-size: 14px; }
-
-    /* Upload View */
     .upload-view {
       display: none; flex: 1; flex-direction: column; align-items: center;
       justify-content: center; border: 1.5px dashed #475569; border-radius: 12px;
@@ -140,85 +117,84 @@
     .upload-icon { font-size: 32px; margin-bottom: 8px; }
     .upload-title { color: #f8fafc; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
     .upload-desc { color: #94a3b8; font-size: 12px; }
-
-    /* Examples View */
     .examples-view {
       display: none; flex: 1; flex-direction: column; gap: 10px; min-height: 220px;
     }
     .example-card {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: 0.2s;
+      border-radius: 12px; padding: 12px 14px; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .example-card:hover { background: rgba(22, 104, 220, 0.25); border-color: #3b82f6; }
     .example-card h4 { margin: 0 0 3px; color: #fff; font-size: 14px; }
     .example-card p { margin: 0; color: #94a3b8; font-size: 12px; }
     .example-badge {
       background: var(--primary); color: #fff; font-size: 11px; font-weight: 600;
       padding: 4px 10px; border-radius: 6px;
     }
-
-    /* Deploy Action Row */
     .deploy-footer { display: flex; justify-content: flex-end; margin-top: 14px; }
     .btn-deploy {
       background: #93b8f3; color: #ffffff; border: none; border-radius: 10px;
       padding: 12px 22px; font-size: 14px; font-weight: 700; cursor: pointer;
-      transition: all 0.2s;
     }
     .btn-deploy.ready { background: var(--primary); box-shadow: 0 4px 14px rgba(22, 104, 220, 0.4); }
-    .btn-deploy.ready:hover { background: var(--primary-hover); }
-
-    /* Deployment Result Panel */
     .deploy-result {
       display: none; margin-top: 20px; background: #f0f7ff; border: 1px solid #bae0ff;
-      border-radius: 16px; padding: 16px; animation: fadeIn 0.3s ease;
+      border-radius: 16px; padding: 16px;
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
-      font-weight: 700; color: #0958d9;
-    }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #0958d9; }
     .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
     .url-bar {
       display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 10px;
       border: 1px solid #91caff; margin-bottom: 12px;
     }
-    .url-bar input {
-      flex: 1; border: none; font-size: 12px; color: #111827; outline: none; padding: 0 6px;
-    }
+    .url-bar input { flex: 1; border: none; font-size: 12px; color: #111827; outline: none; padding: 0 6px; }
     .result-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .btn-act {
-      padding: 9px 8px; border-radius: 8px; border: none; font-size: 12px;
-      font-weight: 600; cursor: pointer; text-align: center;
-    }
+    .btn-act { padding: 9px 8px; border-radius: 8px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
     .act-open { background: var(--primary); color: #fff; }
     .act-copy { background: #e6f4ff; color: var(--primary); }
     .act-dl { background: #ffffff; color: #374151; border: 1px solid #d1d5db; }
-
-    /* Drawer Menu */
-    .drawer-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 100;
-    }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 100; }
     .drawer {
       position: fixed; top: 0; right: -320px; width: 300px; max-width: 85vw; height: 100%;
       background: #fff; z-index: 101; transition: right 0.25s ease; display: flex; flex-direction: column;
     }
     .drawer.open { right: 0; }
-    .drawer-head {
-      padding: 16px; border-bottom: 1px solid var(--border); display: flex;
-      justify-content: space-between; align-items: center; font-weight: 700;
-    }
+    .drawer-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .drawer-body { padding: 16px; overflow-y: auto; flex: 1; }
-    .site-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
+    .site-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .site-item-domain { font-weight: 700; font-size: 13px; color: var(--primary); margin-bottom: 4px; word-break: break-all; }
     .site-item-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
     .site-item-btns { display: flex; gap: 6px; }
-    .site-item-btns button {
-      flex: 1; padding: 6px; border-radius: 6px; border: none; font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-
-    /* Toast */
+    .site-item-btns button { flex: 1; padding: 6px; border-radius: 6px; border: none; font-size: 11px; font-weight: 600; cursor: pointer; }
     .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 200;
+    }
+    .toast.show { opacity: 1; bottom: 32px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="brand" onclick="location.reload()">
+      <div class="brand-logo">M</div>
+      <span class="brand-text">Tencent EdgeOne Makers</span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-nav-outline" onclick="showToast('พร้อมใช้งานฟรีทันที ไม่ต้องเข้าสู่ระบบ')">เข้าสู่ระบบ</button>
+      <button class="btn-nav-primary" onclick="toggleDrawer(true)">โปรเจกต์ของฉัน</button>
+      <button class="btn-menu" aria-label="เมนู" onclick="toggleDrawer(true)">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero">
+      <h1 class="hero-title">Makers Drop</h1>
+      <p class="hero-subtitle">ฝากเว็บไซต์ฟรี ออนไลน์ทันที</p>
+    </section>
+
+    <section class="drop-card">
+      <div class="domain-box">
