@@ -1,98 +1,33 @@
 <!DOCTYPE html>
 <html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Makers Drop ไทย</title>
-<style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#f4f7fb;color:#111}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #e5e7eb}
-.wrap{max-width:480px;margin:24px auto;padding:0 16px}
-.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.row{display:flex;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;margin-bottom:12px}
-.row input{flex:1;border:none;padding:12px;font-size:14px;outline:none;min-width:0}
-.row span{padding:12px;background:#f8fafc;color:#1668dc;font-weight:700;font-size:13px;border-left:1px solid #e2e8f0}
-.tools{display:flex;gap:6px;margin-bottom:12px}
-.tools button{flex:1;padding:9px;border:none;border-radius:8px;background:#f1f5f9;font-weight:700;font-size:12px;cursor:pointer}
-.dark{background:#1b2432;border-radius:14px;padding:14px}
-.dark textarea{width:100%;height:200px;background:transparent;border:none;color:#fff;font-family:monospace;font-size:13px;outline:none;resize:vertical}
-.go{width:100%;margin-top:10px;padding:13px;border:none;border-radius:10px;background:#1668dc;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.out{display:none;margin-top:16px;padding:14px;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px}
-.out input{width:100%;padding:9px;border:1px solid #bfdbfe;border-radius:6px;margin:8px 0;font-size:12px}
-.btns{display:flex;gap:8px}
-.btns button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer}
-#iso{display:none;position:fixed;inset:0;width:100%;height:100%;border:none;background:#fff;z-index:9999}
-</style>
-</head>
-<body>
-<iframe id="iso"></iframe>
-<div id="app">
-  <div class="nav">
-    <strong style="color:#1668dc">M Makers Drop ไทย</strong>
-    <button id="exTop" style="border:none;background:#e0e7ff;color:#1668dc;padding:6px 12px;border-radius:99px;font-weight:700">ตัวอย่าง</button>
-  </div>
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:20px">
-      <h1 style="margin:0;color:#1668dc;font-size:28px">Makers Drop</h1>
-      <p style="margin:6px 0 0;font-size:18px;font-weight:700">ฝากเว็บไซต์ฟรี ออนไลน์ทันที</p>
-    </div>
-    <div class="card" id="ui"></div>
-  </div>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Makers Drop ไทย</title></head>
+<body style="margin:0;font-family:sans-serif;background:#f4f7fb">
+<iframe id="f" style="display:none;position:fixed;inset:0;width:100%;height:100%;border:none;background:#fff;z-index:9"></iframe>
+<div id="m" style="max-width:460px;margin:24px auto;padding:16px">
+  <h2 style="text-align:center;color:#1668dc;margin-bottom:4px">Makers Drop ไทย</h2>
+  <p style="text-align:center;margin-top:0;font-weight:700">ฝากเว็บไซต์ฟรี ออนไลน์ทันที</p>
+  <div id="c" style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)"></div>
 </div>
 <script>
 (function(){
   var h=location.hash;
-  if(h&&h.indexOf("#s=")===0){
-    try{
-      var raw=decodeURIComponent(atob(h.slice(3)).split("").map(function(c){return"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)}).join(""));
-      document.getElementById("app").style.display="none";
-      var f=document.getElementById("iso");f.style.display="block";f.srcdoc=raw;return;
-    }catch(e){}
+  if(h.indexOf("#v=")===0){
+    document.getElementById("m").style.display="none";
+    var f=document.getElementById("f");f.style.display="block";
+    f.srcdoc=decodeURIComponent(escape(atob(h.slice(3))));return;
   }
-  var u=document.getElementById("ui");
-  var r=document.createElement("div");r.className="row";
-  var d=document.createElement("input");d.placeholder="ตั้งชื่อโดเมนของคุณ...";
-  var s=document.createElement("span");s.textContent=".edgeone.dev";
-  r.appendChild(d);r.appendChild(s);
-
-  var t=document.createElement("div");t.className="tools";
-  var b1=document.createElement("button");b1.textContent="เลือกไฟล์ .html";
-  var b2=document.createElement("button");b2.textContent="ใส่ตัวอย่าง";
-  var b3=document.createElement("button");b3.textContent="ล้างโค้ด";
-  t.appendChild(b1);t.appendChild(b2);t.appendChild(b3);
-
-  var dk=document.createElement("div");dk.className="dark";
-  var ta=document.createElement("textarea");ta.placeholder="วางโค้ด HTML ของคุณที่นี่...";
-  var go=document.createElement("button");go.className="go";go.textContent="เริ่มเผยแพร่เว็บไซต์";
-  dk.appendChild(ta);dk.appendChild(go);
-
-  var out=document.createElement("div");out.className="out";
-  var ot=document.createElement("div");ot.style.cssText="font-weight:700;color:#1e40af;font-size:13px";
-  var oi=document.createElement("input");oi.readOnly=true;
-  var ob=document.createElement("div");ob.className="btns";
-  var bo=document.createElement("button");bo.textContent="เปิดเว็บแยก";bo.style.cssText="background:#1668dc;color:#fff";
-  var bc=document.createElement("button");bc.textContent="คัดลอกลิงก์";bc.style.cssText="background:#fff;color:#1668dc";
-  ob.appendChild(bo);ob.appendChild(bc);out.appendChild(ot);out.appendChild(oi);out.appendChild(ob);
-
-  var fi=document.createElement("input");fi.type="file";fi.accept=".html,.htm";fi.style.display="none";
-  u.appendChild(r);u.appendChild(t);u.appendChild(dk);u.appendChild(out);u.appendChild(fi);
-
-  b1.onclick=function(){fi.click()};
-  fi.onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(v){ta.value=v.target.result};rd.readAsText(f)};
-  function demo(){d.value="my-shop";ta.value="<!DOCTYPE html><html lang='th'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>เว็บของฉัน</title></head><body style='font-family:sans-serif;text-align:center;padding:40px;background:#f0f9ff'><h1>🎉 สำเร็จ!</h1><p>เว็บไซต์นี้แยกอิสระ 100%</p><button onclick=\"alert('ทำงานปกติ!')\" style='padding:12px 24px;background:#1668dc;color:#fff;border:none;border-radius:8px;font-size:16px'>กดทดสอบ</button></body></html>"}
-  b2.onclick=demo;document.getElementById("exTop").onclick=demo;
-  b3.onclick=function(){ta.value="";out.style.display="none"};
-  go.onclick=function(){
-    var c=ta.value.trim();if(!c){alert("กรุณาวางโค้ด HTML ก่อน");return}
-    var slug=d.value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"")||("site-"+Math.random().toString(36).slice(2,7));
-    var enc=btoa(encodeURIComponent(c).replace(/%([0-9A-F]{2})/g,function(_,p){return String.fromCharCode("0x"+p)}));
-    ot.textContent="✅ สร้างสำเร็จ: "+slug+".edgeone.dev";
-    oi.value=location.href.split("#")[0]+"#s="+enc;
-    out.style.display="block";
+  var c=document.getElementById("c");
+  c.innerHTML='<div style="display:flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin-bottom:10px"><input id="d" placeholder="ตั้งชื่อโดเมน..." style="flex:1;border:none;padding:10px;outline:none"><span style="padding:10px;background:#f8fafc;color:#1668dc;font-weight:700">.edgeone.dev</span></div><button id="ex" style="width:100%;padding:8px;margin-bottom:10px;border:none;border-radius:8px;background:#e0e7ff;color:#1668dc;font-weight:700">ใส่โค้ดตัวอย่าง</button><textarea id="t" placeholder="วางโค้ด HTML ที่นี่..." style="width:100%;height:180px;background:#1b2432;color:#fff;border:none;border-radius:10px;padding:12px;box-sizing:border-box"></textarea><button id="go" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:#1668dc;color:#fff;font-weight:700;font-size:15px">เริ่มเผยแพร่เว็บไซต์</button><div id="out" style="display:none;margin-top:14px;padding:12px;background:#eff6ff;border-radius:10px"><div id="lbl" style="font-weight:700;color:#1e40af;margin-bottom:6px"></div><input id="u" readonly style="width:100%;padding:8px;box-sizing:border-box;margin-bottom:8px"><button id="op" style="width:48%;padding:9px;border:none;border-radius:6px;background:#1668dc;color:#fff;font-weight:700">เปิดเว็บแยก</button> <button id="cp" style="width:48%;padding:9px;border:none;border-radius:6px;background:#fff;color:#1668dc;font-weight:700">คัดลอกลิงก์</button></div>';
+  document.getElementById("ex").onclick=function(){document.getElementById("d").value="my-shop";document.getElementById("t").value="<!DOCTYPE html><html lang='th'><meta charset='UTF-8'><body style='font-family:sans-serif;text-align:center;padding:40px;background:#f0f9ff'><h1>🎉 สำเร็จ!</h1><p>เว็บนี้รันแยกอิสระ 100%</p><button onclick=\"alert('ใช้งานได้จริง!')\" style='padding:12px 24px;background:#1668dc;color:#fff;border:none;border-radius:8px'>ทดสอบปุ่ม</button></body></html>"};
+  document.getElementById("go").onclick=function(){
+    var v=document.getElementById("t").value.trim();if(!v)return alert("กรุณาวางโค้ดก่อน");
+    var n=document.getElementById("d").value.trim()||"site";
+    document.getElementById("lbl").textContent="✅ สร้างสำเร็จ: "+n+".edgeone.dev";
+    document.getElementById("u").value=location.href.split("#")[0]+"#v="+btoa(unescape(encodeURIComponent(v)));
+    document.getElementById("out").style.display="block";
   };
-  bo.onclick=function(){if(oi.value)window.open(oi.value,"_blank")};
-  bc.onclick=function(){if(oi.value){navigator.clipboard.writeText(oi.value);alert("คัดลอกลิงก์แล้ว!")}};
+  document.getElementById("op").onclick=function(){window.open(document.getElementById("u").value,"_blank")};
+  document.getElementById("cp").onclick=function(){navigator.clipboard.writeText(document.getElementById("u").value);alert("คัดลอกลิงก์แล้ว!")};
 })();
 </script>
 </body>
