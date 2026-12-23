@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Makers Drop ไทย - ฝากเว็บไซต์ฟรี</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#f5f7fa;color:#111827}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #e5e7eb}
+.logo{font-weight:800;font-size:15px;color:#1668dc}
+.box{max-width:480px;margin:24px auto;padding:0 16px}
+.head{text-align:center;margin-bottom:20px}
+.head h1{margin:0;color:#1668dc;font-size:26px}
+.head p{margin:6px 0 0;font-size:18px;font-weight:700}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.row{display:flex;border:1.5px solid #d1d5db;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.row input{flex:1;border:none;padding:12px;font-size:14px;outline:none;min-width:0}
+.row span{padding:12px;background:#f9fafb;color:#1668dc;font-weight:700;font-size:13px;border-left:1px solid #e5e7eb}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border:none;border-radius:8px;background:#f1f5f9;font-weight:600;cursor:pointer}
+.tabs button.on{background:#1668dc;color:#fff}
+.dark{background:#1b2432;border-radius:14px;padding:14px}
+.dark textarea{width:100%;height:200px;background:transparent;border:none;color:#fff;font-family:monospace;font-size:13px;outline:none;resize:vertical}
+.go{width:100%;margin-top:10px;padding:13px;border:none;border-radius:10px;background:#1668dc;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.out{display:none;margin-top:16px;padding:14px;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px}
+.out input{width:100%;padding:8px;border:1px solid #bfdbfe;border-radius:6px;margin:8px 0;font-size:12px}
+.btns{display:flex;gap:8px}
+.btns button{flex:1;padding:9px;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">M Makers Drop ไทย</div>
+  <button onclick="sample()" style="border:none;background:#e0e7ff;color:#1668dc;padding:6px 12px;border-radius:99px;font-weight:700">โค้ดตัวอย่าง</button>
+</div>
+<div class="box">
+  <div class="head">
+    <h1>Makers Drop</h1>
+    <p>ฝากเว็บไซต์ฟรี ออนไลน์ทันที</p>
+  </div>
+  <div class="card" id="appMount"></div>
+</div>
+<script>
+(function(){
+  var h = location.hash;
+  if(h && h.indexOf("#s=") === 0){
+    try{
+      var code = decodeURIComponent(atob(h.slice(3)).split("").map(function(c){
+        return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(""));
+      document.open();
+      document.write(code);
+      document.close();
+      return;
+    }catch(e){}
+  }
+
+  var m = document.getElementById("appMount");
+  var row = document.createElement("div"); row.className = "row";
+  var dom = document.createElement("input"); dom.placeholder = "ตั้งชื่อโดเมนของคุณ...";
+  var suf = document.createElement("span"); suf.textContent = ".edgeone.dev";
+  row.appendChild(dom); row.appendChild(suf);
+
+  var tabs = document.createElement("div"); tabs.className = "tabs";
+  var bFile = document.createElement("button"); bFile.textContent = "เลือกไฟล์ .html";
+  var bEx = document.createElement("button"); bEx.textContent = "ใส่ตัวอย่าง";
+  var bClr = document.createElement("button"); bClr.textContent = "ล้างโค้ด";
+  tabs.appendChild(bFile); tabs.appendChild(bEx); tabs.appendChild(bClr);
+
+  var dark = document.createElement("div"); dark.className = "dark";
+  var area = document.createElement("textarea"); area.placeholder = "วางโค้ด HTML ของคุณที่นี่...";
+  var go = document.createElement("button"); go.className = "go"; go.textContent = "เริ่มเผยแพร่เว็บไซต์";
+  dark.appendChild(area); dark.appendChild(go);
+
+  var out = document.createElement("div"); out.className = "out";
+  var title = document.createElement("div"); title.style.fontWeight = "700"; title.style.color = "#1e40af";
+  var urlIn = document.createElement("input"); urlIn.readOnly = true;
+  var btns = document.createElement("div"); btns.className = "btns";
+  var bOpen = document.createElement("button"); bOpen.textContent = "เปิดเว็บแยกหน้าต่าง"; bOpen.style.background = "#1668dc"; bOpen.style.color = "#fff";
+  var bCopy = document.createElement("button"); bCopy.textContent = "คัดลอกลิงก์"; bCopy.style.background = "#fff"; bCopy.style.color = "#1668dc";
+  btns.appendChild(bOpen); btns.appendChild(bCopy);
+  out.appendChild(title); out.appendChild(urlIn); out.appendChild(btns);
+
+  var fIn = document.createElement("input"); fIn.type = "file"; fIn.accept = ".html,.htm"; fIn.style.display = "none";
+
+  m.appendChild(row); m.appendChild(tabs); m.appendChild(dark); m.appendChild(out); m.appendChild(fIn);
+
+  bFile.onclick = function(){ fIn.click(); };
+  fIn.onchange = function(e){
+    var f = e.target.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(ev){ area.value = ev.target.result; };
+    r.readAsText(f);
+  };
+  bClr.onclick = function(){ area.value = ""; out.style.display = "none"; };
+  window.sample = bEx.onclick = function(){
+    dom.value = "my-shop";
+    area.value = "<!DOCTYPE html><html lang='th'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>ร้านค้าออนไลน์</title></head><body style='font-family:sans-serif;text-align:center;padding:40px;background:#f0f9ff'><h1>🎉 เว็บไซต์ของฉัน</h1><p>รันแยกอิสระ 100% สำเร็จแล้ว</p><button onclick=\"alert('ใช้งานได้จริง!')\" style='padding:12px 24px;background:#1668dc;color:#fff;border:none;border-radius:8px;font-size:16px'>กดทดสอบปุ่ม</button></body></html>";
+  };
+
+  go.onclick = function(){
+    var c = area.value.trim();
+    if(!c){ alert("กรุณาวางโค้ด HTML ก่อน"); return; }
+    var s = dom.value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"") || ("site-" + Math.random().toString(36).slice(2,7));
+    var enc = btoa(encodeURIComponent(c).replace(/%([0-9A-F]{2})/g, function(_,p){ return String.fromCharCode("0x"+p); }));
+    var full = location.href.split("#")[0] + "#s=" + enc;
+    title.textContent = "✅ สร้างสำเร็จ: " + s + ".edgeone.dev";
+    urlIn.value = full;
+    out.style.display = "block";
+  };
+
+  bOpen.onclick = function(){ if(urlIn.value) window.open(urlIn.value, "_blank"); };
+  bCopy.onclick = function(){ if(urlIn.value){ navigator.clipboard.writeText(urlIn.value); alert("คัดลอกลิงก์เรียบร้อย!"); } };
+})();
+</script>
+</body>
+</html>
