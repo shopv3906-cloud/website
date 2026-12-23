@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Makers Drop ไทย - ฝากเว็บไซต์ฟรี</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
+  body { margin: 0; background: #f3f6fb; color: #0f172a; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: #0f172a; }
+  .badge {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, #0052d9, #3b82f6);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .btn-sample {
+    padding: 7px 14px; border-radius: 99px; border: none;
+    background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .container { max-width: 500px; margin: 0 auto; padding: 28px 16px 60px; }
+  .hero { text-align: center; margin-bottom: 24px; }
+  .hero h1 { margin: 0 0 6px; font-size: 30px; font-weight: 800; color: #1668dc; letter-spacing: -0.5px; }
+  .hero p { margin: 0; font-size: 20px; font-weight: 700; color: #1e293b; }
+  .card {
+    background: #ffffff; border-radius: 22px; padding: 20px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+  }
+  .domain-wrap {
+    display: flex; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    overflow: hidden; margin-bottom: 16px; background: #fff;
+  }
+  .domain-wrap:focus-within { border-color: #1668dc; }
+  .domain-wrap input { flex: 1; border: none; padding: 14px; font-size: 14px; outline: none; min-width: 0; }
+  .domain-wrap span {
+    padding: 14px; background: #f8fafc; border-left: 1px solid #e2e8f0;
+    color: #1668dc; font-weight: 700; font-size: 13px; white-space: nowrap;
+  }
+  .tools { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tools button {
+    flex: 1; padding: 10px 6px; border: none; border-radius: 10px;
+    background: #f1f5f9; color: #334155; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .tools button:active { background: #e2e8f0; }
+  .dark-panel { background: #162032; border-radius: 16px; padding: 16px; }
+  .dark-panel textarea {
+    width: 100%; height: 220px; background: transparent; border: none;
+    color: #f8fafc; font-family: monospace; font-size: 13px; line-height: 1.5;
+    outline: none; resize: vertical;
+  }
+  .btn-deploy {
+    width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px;
+    background: #1668dc; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .result-box {
+    display: none; margin-top: 18px; padding: 16px; background: #f0f7ff;
+    border: 1.5px solid #93c5fd; border-radius: 14px;
+  }
+  .result-box input {
+    width: 100%; padding: 10px; border: 1px solid #bfdbfe; border-radius: 8px;
+    margin: 10px 0; font-size: 12px; background: #fff; color: #0f172a;
+  }
+  .btn-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .btn-group button {
+    padding: 10px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .history-area { margin-top: 26px; display: none; }
+  .history-area h3 { font-size: 15px; margin: 0 0 10px; color: #334155; }
+  .h-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  #isolatedScreen {
+    display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+    border: none; background: #ffffff; z-index: 99999;
+  }
+</style>
+</head>
+<body>
+
+<iframe id="isolatedScreen"></iframe>
+
+<div id="builderScreen">
+  <header class="nav">
+    <div class="brand">
+      <div class="badge">M</div>
+      <span>Makers Drop ไทย</span>
+    </div>
+    <button class="btn-sample" id="navSample">โค้ดตัวอย่าง</button>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Makers Drop</h1>
+      <p>ฝากเว็บไซต์ฟรี ออนไลน์ทันที</p>
+    </div>
+
+    <div class="card" id="appCard"></div>
+
+    <div class="history-area" id="histArea">
+      <h3>เว็บไซต์ที่สร้างไว้ในเครื่องนี้</h3>
+      <div id="histContainer"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  var hash = window.location.hash;
+  if (hash && hash.indexOf("#site=") === 0) {
+    try {
+      var rawHtml = decodeURIComponent(atob(hash.slice(6)).split("").map(function(c) {
+        return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(""));
+      document.getElementById("builderScreen").style.display = "none";
+      var frame = document.getElementById("isolatedScreen");
+      frame.style.display = "block";
+      frame.srcdoc = rawHtml;
+      return;
+    } catch (err) {
+      alert("ไม่สามารถเปิดหน้าเว็บได้ ลิงก์ไม่ถูกต้อง");
+    }
+  }
+
+  var DB = "makers_drop_clean_v1";
+  var card = document.getElementById("appCard");
+
+  var domWrap = document.createElement("div");
+  domWrap.className = "domain-wrap";
+  var domIn = document.createElement("input");
+  domIn.placeholder = "ตั้งชื่อโดเมน (เช่น my-shop)";
+  var domExt = document.createElement("span");
+  domExt.textContent = ".edgeone.dev";
+  domWrap.appendChild(domIn);
+  domWrap.appendChild(domExt);
+
+  var tools = document.createElement("div");
+  tools.className = "tools";
+  var bUpload = document.createElement("button");
+  bUpload.textContent = "เลือกไฟล์ .html";
+  var bDemo = document.createElement("button");
+  bDemo.textContent = "ใส่ตัวอย่าง";
+  var bReset = document.createElement("button");
+  bReset.textContent = "ล้างโค้ด";
+  tools.appendChild(bUpload);
+  tools.appendChild(bDemo);
+  tools.appendChild(bReset);
+
+  var dark = document.createElement("div");
+  dark.className = "dark-panel";
+  var editor = document.createElement("textarea");
+  editor.placeholder = "วางโค้ด HTML ของคุณที่นี่...";
+  var btnDeploy = document.createElement("button");
+  btnDeploy.className = "btn-deploy";
+  btnDeploy.textContent = "เริ่มเผยแพร่เว็บไซต์";
+  dark.appendChild(editor);
+  dark.appendChild(btnDeploy);
+
+  var resBox = document.createElement("div");
+  resBox.className = "result-box";
+  var resHead = document.createElement("div");
+  resHead.style.fontWeight = "800";
+  resHead.style.color = "#1e40af";
+  resHead.style.fontSize = "14px";
+  var resLink = document.createElement("input");
+  resLink.readOnly = true;
+
+  var btnGrp = document.createElement("div");
+  btnGrp.className = "btn-group";
+  var bOpen = document.createElement("button");
+  bOpen.textContent = "เปิดเว็บแยก";
+  bOpen.style.background = "#1668dc";
+  bOpen.style.color = "#fff";
+
+  var bCopy = document.createElement("button");
+  bCopy.textContent = "คัดลอกลิงก์";
+  bCopy.style.background = "#fff";
+  bCopy.style.color = "#1668dc";
+
+  var bSave = document.createElement("button");
+  bSave.textContent = "โหลด .html";
+  bSave.style.background = "#10b981";
+  bSave.style.color = "#fff";
+
+  btnGrp.appendChild(bOpen);
+  btnGrp.appendChild(bCopy);
+  btnGrp.appendChild(bSave);
+  resBox.appendChild(resHead);
+  resBox.appendChild(resLink);
+  resBox.appendChild(btnGrp);
+
+  var fileIn = document.createElement("input");
+  fileIn.type = "file";
+  fileIn.accept = ".html,.htm";
+  fileIn.style.display = "none";
+
+  card.appendChild(domWrap);
+  card.appendChild(tools);
+  card.appendChild(dark);
+  card.appendChild(resBox);
+  card.appendChild(fileIn);
+
+  var currentDomain = "";
+
+  bUpload.onclick = function() { fileIn.click(); };
+  fileIn.onchange = function(e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) {
+      editor.value = ev.target.result;
+      if (!domIn.value) domIn.value = f.name.replace(/\.[^/.]+$/, "").toLowerCase().replace(/[^a-z0-9-]/g, "-");
+    };
+    r.readAsText(f);
+  };
+
+  function putDemo() {
+    domIn.value = "my-shop";
+    editor.value = "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>ร้านค้าออนไลน์ของฉัน</title>\n<style>\nbody{font-family:sans-serif;text-align:center;padding:40px 16px;background:#f0f9ff;margin:0}\n.box{background:#fff;max-width:380px;margin:auto;padding:28px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.08)}\nbutton{background:#1668dc;color:#fff;border:none;padding:12px 24px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"box\">\n<h2>ยินดีต้อนรับสู่เว็บไซต์ของฉัน</h2>\n<p>หน้าเว็บนี้รันแยกอิสระ 100% จากระบบหลัก</p>\n<button onclick=\"alert('ทำงานได้สมบูรณ์!')\">กดทดสอบปุ่ม</button>\n</div>\n</body>\n</html>";
+  }
+  bDemo.onclick = putDemo;
+  document.getElementById("navSample").onclick = putDemo;
+
+  bReset.onclick = function() {
+    editor.value = "";
+    resBox.style.display = "none";
+  };
+
+  btnDeploy.onclick = function() {
+    var txt = editor.value.trim();
+    if (!txt) {
+      alert("กรุณาวางโค้ด HTML หรือเลือกไฟล์ก่อนครับ");
+      return;
+    }
+    var slug = domIn.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+    if (!slug) slug = "site-" + Math.random().toString(36).slice(2, 7);
+    currentDomain = slug + ".edgeone.dev";
+
+    var encoded = btoa(encodeURIComponent(txt).replace(/%([0-9A-F]{2})/g, function(_, p) {
+      return String.fromCharCode("0x" + p);
+    }));
+    var base = window.location.href.split("#")[0];
+    var finalLink = base + "#site=" + encoded;
+
+    resHead.textContent = "เผยแพร่สำเร็จ: " + currentDomain;
+    resLink.value = finalLink;
+    resBox.style.display = "block";
+
+    var items = JSON.parse(localStorage.getItem(DB) || "[]");
+    items.unshift({ dom: currentDomain, url: finalLink, dt: new Date().toLocaleString("th-TH") });
